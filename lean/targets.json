@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-155955-234A-BalaA064618StirlingTransformTotientPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the Stirling transform of the squared factorials,\n$$\na(n)=\\sum_{j=0}^{n}(j!)^2 S(n,j),\n$$\nwhere $S(n,j)$ is a Stirling number of the second kind. Prove that for every positive integer $m$, the sequence $a(n)\\bmod m$ is eventually periodic and its least positive eventual period divides Euler’s totient $\\varphi(m)$.\n\nEquivalently, show that for every $m\\ge 1$ there is an index $N$ such that\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod m\\qquad\\text{for every }n\\ge N.\n$$",
+          "title": "Bala’s totient period conjecture for OEIS A064618",
+          "value": "Establishes that the least eventual period of the Stirling transform of squared factorials divides Euler’s totient for every positive modulus."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为阶乘平方数列的斯特林变换，\n$$\na(n)=\\sum_{j=0}^{n}(j!)^2 S(n,j),\n$$\n其中 $S(n,j)$ 为第二类斯特林数。证明对每个正整数 $m$，数列 $a(n)\\bmod m$ 最终呈周期性，并且其最小的正最终周期整除欧拉函数值 $\\varphi(m)$。\n\n等价地，证明对每个 $m\\ge 1$，存在一个起始下标 $N$，使得对所有 $n\\ge N$ 都有\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod m.\n$$",
+          "title": "Bala 关于 OEIS A064618 的欧拉函数周期猜想",
+          "value": "证明阶乘平方数列的斯特林变换在任意正模数下的最小最终周期都整除该模数的欧拉函数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A064618, Comments, conjecture posted by Peter Bala on January 15, 2018",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the conjecture. Trureturing proves that the totient shift works from the modulus onward.",
+        "revision": "cdbf6df48412b23238a9dbefe2d32a47a220da3b",
+        "sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300"
+      },
+      "state": "preparing",
+      "target_digest": "44ea61d2531f08143eeead3c5e798214ba0952a87434c3215b29fc38d61a96c0"
+    }
+  }
 }
