@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the zero index the range contains just zero, and zero factorial and the second-kind Stirling number at zero and zero both equal one.",
+      "clause": "sequence-definition",
+      "conclusion": "Both the frozen formula and the Lean local definition give the same integer sequence that the OEIS Formula section specifies.",
+      "definitions": "The two identical integer factorial factors give the square of the factorial. The last factor is the second-kind Stirling number with the term index as its first argument.",
+      "dependencies": "The Lean definition uses Mathlib natural factorials, second-kind Stirling numbers, integer casts, and the finite sum over a natural range.",
+      "hypotheses": "The sequence is defined on all natural indices and its integer-valued sum requires no restriction on the index or the modulus.",
+      "nonvacuity": "The range contains both zero and the term index, including their coincidence when the index is zero.",
+      "quantifiers": "For each natural term index, the summation variable ranges over every natural number from zero through the term index.",
+      "scope_and_credit": "The OEIS entry credits Karol A. Penson for the sequence entry. Peter Bala’s comment concerns the period of that specific sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is included, the natural index zero is available, and the statement concerns all indices from the selected onset.",
+      "clause": "index-and-modulus",
+      "conclusion": "The periodicity assertion must be established for each positive modulus with an onset that may vary with that modulus.",
+      "definitions": "The natural index domain starts at zero. The modulus is a natural number, with its positive part representing all positive integers in the manuscript.",
+      "dependencies": "The natural-number type and its order encode the nonnegative index and the positive modulus directly.",
+      "hypotheses": "The condition that zero is less than the modulus includes every positive modulus and imposes no primality or coprimality condition.",
+      "nonvacuity": "The allowed moduli include one and all larger naturals. For each onset the index equal to the onset meets the index guard.",
+      "quantifiers": "The outer universal binder selects every natural modulus, and the eventual onset is existentially chosen after that selection.",
+      "scope_and_credit": "The admissible moduli come from Peter Bala’s signed comment and the zero-based indexing comes from the entry’s offset field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes equality at the onset itself and remains meaningful for modulus one, whose totient is one and whose residues all agree.",
+      "clause": "eventual-period",
+      "conclusion": "The totient of a positive modulus is positive. If the least positive eventual period divides the totient, the totient is an eventual period by iterating the least one. Conversely, divide the totient by the least positive eventual period. At sufficiently large indices a positive remainder would itself be an eventual period, contradicting minimality.",
+      "definitions": "The natural totient is Euler’s totient. Casting the two integer terms to the same residue ring expresses congruence modulo the selected positive modulus.",
+      "dependencies": "The goal uses Mathlib’s natural totient and residue ring. The separate fixed declaration supplies the required equality from the modulus onward.",
+      "hypotheses": "The only index condition on the equality is the inclusive lower bound given by the chosen onset. The source’s illustration for modulus ten does not add a general onset condition.",
+      "nonvacuity": "The witness must control the entire infinite tail. Increasing the finite onset does not remove the obligation to prove equality at that onset and at every larger index.",
+      "quantifiers": "For each positive modulus there exists a natural onset such that equality holds for every natural index at least that onset.",
+      "scope_and_credit": "Peter Bala asked for the eventual-period property in 2018. Trureturing’s Theorem One Point Six proves the full assertion with a sufficient onset equal to the modulus.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac12b4f30214b448575e66b6143b53717f2283c1094b7da5530411dfffd5fd09",
+  "repository": "lean4human/L4H-20261211-155955-234A-BalaA064618StirlingTransformTotientPeriod",
+  "reviewer_operation": "site-review-wbwbhoAtV9iCbqgtWLxrjW6o8lOgrIkOFb4epsAUCS4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the formula, offset and complete signed conjecture from the OEIS entry. It specifies a fixed integer sequence, all positive moduli, an onset allowed to depend on the modulus, and the equality on the whole tail. The least positive eventual period divides the totient exactly when the totient itself is an eventual period. The least period gives all its positive multiples as eventual periods. In the other direction, write the totient as a multiple of the least period plus a remainder. On a common tail both the totient shift and the iterated least-period shift preserve residues, so the remainder would preserve them too. A positive remainder violates minimality. The modulus-ten example illustrates the assertion, and the upstream choice of the modulus as onset supplies a witness for the frozen existential.",
+  "source_digest": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300",
+  "target_id": "proposition"
+}

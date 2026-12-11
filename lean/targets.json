@@ -24,6 +24,30 @@
           "value": "证明阶乘平方数列的斯特林变换在任意正模数下的最小最终周期都整除该模数的欧拉函数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite sum includes its zero and diagonal terms and at index zero gives one. Modulus one is allowed and its residue ring has one element. The universal equality includes the selected onset.",
+        "correspondence": {
+          "conclusion": "Equality of the two integer casts in the residue ring expresses congruence modulo the chosen positive modulus after a shift by its totient.",
+          "correspondence": "The totient of a positive modulus is positive. If the least positive eventual period divides the totient, the totient is an eventual period by iterating the least one. Conversely, divide the totient by the least positive eventual period. At sufficiently large indices a positive remainder would itself be an eventual period, contradicting minimality.",
+          "definitions": "The OEIS Formula section gives the inclusive sum of squared factorials times Stirling numbers of the second kind. The Lean sum ranges below one plus the term index and casts the factors to integers.",
+          "hypotheses": "The index begins at zero. The modulus is any positive natural number, and an onset can be chosen after fixing that modulus. The conclusion applies to every index at least that onset.",
+          "reviewer": "site-review-wbwbhoAtV9iCbqgtWLxrjW6o8lOgrIkOFb4epsAUCS4",
+          "scope": "The target is the single A064618 conjecture signed by Peter Bala. The example for modulus ten, the separately proposed A004123 conjecture, and the general weighted theorem each have their own scope.",
+          "source_statement": "Peter Bala’s signed comment in OEIS A064618 states eventual periodicity for every positive modulus and requires the exact eventual period to divide Euler’s totient of that modulus."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, natural factorials, Stirling numbers, Euler’s totient, and residue rings. The fixed Trureturing theorem supplies the separate proof with onset equal to the modulus.",
+        "domains": "Indices and the positive modulus are natural numbers. Each term is an integer and the final equality is taken in the residue ring for that modulus.",
+        "evidence": {
+          "audit_sha256": "16bdfc20a635f543924623bceac552c31f265e41b75f93aaa2d32f66ccc74ae6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac12b4f30214b448575e66b6143b53717f2283c1094b7da5530411dfffd5fd09"
+        },
+        "nonvacuity": "Positive moduli exist and include one, primes, and composites. For each natural onset the index equal to that onset is tested, and every larger index is included.",
+        "preparer": "site-publication-cdbf6df48412b23238a9dbefe2d32a47a220da3b",
+        "reviewer": "site-review-wbwbhoAtV9iCbqgtWLxrjW6o8lOgrIkOFb4epsAUCS4",
+        "source_sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300",
+        "target_digest": "44ea61d2531f08143eeead3c5e798214ba0952a87434c3215b29fc38d61a96c0"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "cdbf6df48412b23238a9dbefe2d32a47a220da3b",
         "sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44ea61d2531f08143eeead3c5e798214ba0952a87434c3215b29fc38d61a96c0"
     }
   }

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the Stirling transform of the squared factorials,\n$$\na(n)=\\sum_{j=0}^{n}(j!)^2 S(n,j),\n$$\nwhere $S(n,j)$ is a Stirling number of the second kind.",
+      "id": "sequence-definition",
+      "lean_fragment": "let a (n : ℕ) : ℤ :=\n      Finset.sum (Finset.range (n + 1)) fun k =>\n        (k.factorial : ℤ) * (k.factorial : ℤ) * (Nat.stirlingSecond n k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=0$. The modulus $m$ is a positive integer, and the starting index $N$ may depend on $m$.",
+      "id": "index-and-modulus",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n    let a (n : ℕ) : ℤ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $m$, the sequence $a(n)\\bmod m$ is eventually periodic and its least positive eventual period divides Euler’s totient $\\varphi(m)$.\n\nEquivalently, show that for every $m\\ge 1$ there is an index $N$ such that\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod m\\qquad\\text{for every }n\\ge N.\n$$",
+      "id": "eventual-period",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      (a (n + Nat.totient m) : ZMod m) = (a n : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdbf6df48412b23238a9dbefe2d32a47a220da3b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the sequence by its finite sum and expresses the divisibility claim by an eventual shift of Euler’s totient. The shift identity must hold for every index from a modulus-dependent starting point onward.",
+      "credit": "Peter Bala proposed the conjecture in the OEIS comments on January 15, 2018. Karol A. Penson is credited for the sequence entry. Trureturing supplied the subsequent proof.",
+      "motivation": "Bala asks how the residues of the Stirling transform of squared factorials repeat for each positive modulus, and whether Euler’s totient controls the least eventual period.",
+      "statement": "Let $a(n)$ be the Stirling transform of the squared factorials,\n$$\na(n)=\\sum_{j=0}^{n}(j!)^2 S(n,j),\n$$\nwhere $S(n,j)$ is a Stirling number of the second kind. Prove that for every positive integer $m$, the sequence $a(n)\\bmod m$ is eventually periodic and its least positive eventual period divides Euler’s totient $\\varphi(m)$.\n\nEquivalently, show that for every $m\\ge 1$ there is an index $N$ such that\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod m\\qquad\\text{for every }n\\ge N.\n$$",
+      "title": "Bala’s totient period conjecture for OEIS A064618"
+    },
+    "zh": {
+      "contribution": "形式目标用有限和定义数列，并用欧拉函数值作为位移表达周期整除条件。同余等式必须在依赖于模数的某个起点起对每个下标成立。",
+      "credit": "Peter Bala 于 2018 年 1 月 15 日在 OEIS 评论栏提出猜想。Karol A. Penson 是该数列条目的作者。Trureturing 给出了后续证明。",
+      "motivation": "Bala 询问阶乘平方数列的斯特林变换在每个正模数下如何重复，以及最小正最终周期是否整除该模数的欧拉函数值。",
+      "statement": "设 $a(n)$ 为阶乘平方数列的斯特林变换，\n$$\na(n)=\\sum_{j=0}^{n}(j!)^2 S(n,j),\n$$\n其中 $S(n,j)$ 为第二类斯特林数。证明对每个正整数 $m$，数列 $a(n)\\bmod m$ 最终呈周期性，并且其最小的正最终周期整除欧拉函数值 $\\varphi(m)$。\n\n等价地，证明对每个 $m\\ge 1$，存在一个起始下标 $N$，使得对所有 $n\\ge N$ 都有\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod m.\n$$",
+      "title": "Bala 关于 OEIS A064618 的欧拉函数周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-155955-234A-BalaA064618StirlingTransformTotientPeriod",
+  "review_scope": {
+    "boundary_cases": "The finite sum includes its zero and diagonal terms and at index zero gives one. Modulus one is allowed and its residue ring has one element. The universal equality includes the selected onset.",
+    "correspondence": {
+      "conclusion": "Equality of the two integer casts in the residue ring expresses congruence modulo the chosen positive modulus after a shift by its totient.",
+      "correspondence": "The totient of a positive modulus is positive. If the least positive eventual period divides the totient, the totient is an eventual period by iterating the least one. Conversely, divide the totient by the least positive eventual period. At sufficiently large indices a positive remainder would itself be an eventual period, contradicting minimality.",
+      "definitions": "The OEIS Formula section gives the inclusive sum of squared factorials times Stirling numbers of the second kind. The Lean sum ranges below one plus the term index and casts the factors to integers.",
+      "hypotheses": "The index begins at zero. The modulus is any positive natural number, and an onset can be chosen after fixing that modulus. The conclusion applies to every index at least that onset.",
+      "reviewer": "site-review-wbwbhoAtV9iCbqgtWLxrjW6o8lOgrIkOFb4epsAUCS4",
+      "scope": "The target is the single A064618 conjecture signed by Peter Bala. The example for modulus ten, the separately proposed A004123 conjecture, and the general weighted theorem each have their own scope.",
+      "source_statement": "Peter Bala’s signed comment in OEIS A064618 states eventual periodicity for every positive modulus and requires the exact eventual period to divide Euler’s totient of that modulus."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, natural factorials, Stirling numbers, Euler’s totient, and residue rings. The fixed Trureturing theorem supplies the separate proof with onset equal to the modulus.",
+    "domains": "Indices and the positive modulus are natural numbers. Each term is an integer and the final equality is taken in the residue ring for that modulus.",
+    "nonvacuity": "Positive moduli exist and include one, primes, and composites. For each natural onset the index equal to that onset is tested, and every larger index is included.",
+    "preparer": "site-publication-cdbf6df48412b23238a9dbefe2d32a47a220da3b",
+    "reviewer": "site-review-wbwbhoAtV9iCbqgtWLxrjW6o8lOgrIkOFb4epsAUCS4",
+    "source_sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300",
+    "target_digest": "44ea61d2531f08143eeead3c5e798214ba0952a87434c3215b29fc38d61a96c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A064618, Comments, conjecture posted by Peter Bala on January 15, 2018",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the conjecture. Trureturing proves that the totient shift works from the modulus onward.",
+    "revision": "cdbf6df48412b23238a9dbefe2d32a47a220da3b",
+    "sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300"
+  },
+  "source_digest": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300",
+  "sources": {
+    "README.md": {
+      "sha256": "fb2ee15e53fdd37e0a1d9144f67ea21bd732135c3e5a6f48e1d386aee9be5300"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    let a (n : ℕ) : ℤ :=\n      Finset.sum (Finset.range (n + 1)) fun k =>\n        (k.factorial : ℤ) * (k.factorial : ℤ) * (Nat.stirlingSecond n k : ℤ)\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      (a (n + Nat.totient m) : ZMod m) = (a n : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "44ea61d2531f08143eeead3c5e798214ba0952a87434c3215b29fc38d61a96c0"
+  },
+  "target_id": "proposition"
+}
